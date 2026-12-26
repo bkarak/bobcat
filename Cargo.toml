@@ -1,0 +1,28 @@
+[package]
+name = "bobcat"
+version = "0.1.0"
+edition = "2024"
+description = "cat that understands file types: plain by default, syntax colours, tables, hex dumps and inline images with --pretty"
+license = "MIT"
+repository = "https://github.com/bkarak/bobcat"
+readme = "README.md"
+keywords = ["cat", "cli", "syntax-highlighting", "terminal", "image"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff", "pnm", "tga", "qoi"] }
+infer = { version = "0.22.0", default-features = false }
+serde = "1.0.230"
+serde_json = "1.0.157"
+syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-default-fancy"] }
+unicode-width = "0.2.3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
